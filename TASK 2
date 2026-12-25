@@ -1,0 +1,38 @@
+print("COMPUTER VISION - TASK 2")
+print("------------------------------")
+
+test_images = []
+
+for defect in classes:
+    test_images.append((create_image(defect), defect))
+
+for img, actual in test_images:
+
+    start = time.perf_counter()
+    low_result = low_level(img)
+    low_time = (time.perf_counter() - start) * 1000
+
+    start = time.perf_counter()
+    mid_result = mid_level(img)
+    mid_time = (time.perf_counter() - start) * 1000
+
+    start = time.perf_counter()
+    features = extract_features(img)
+    high_result = model.predict([features])[0]
+    high_time = (time.perf_counter() - start) * 1000
+
+    print("\nActual Defect:", actual)
+    print("Low-level Result:", low_result)
+    print("Mid-level Result:", mid_result)
+    print("High-level Result:", high_result)
+
+    print("Low-level Time:", round(low_time, 2), "ms")
+    print("Mid-level Time:", round(mid_time, 2), "ms")
+    print("High-level Time:", round(high_time, 2), "ms")
+
+    cv2.imshow("Blister Pack Inspection", img)
+    cv2.waitKey(500)
+
+cv2.destroyAllWindows()
+
+print("\nTask 2 Completed Successfully")
